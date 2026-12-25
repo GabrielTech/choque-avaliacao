@@ -1,0 +1,46 @@
+// Perguntas do formulário. tipo: texto | numero | longo | opcoes
+// Título de cada página do formulário
+const TITULOS_PAGINAS = {
+  1: "Página 1 — Dados pessoais",
+  2: "Página 2 — Regras de Roleplay",
+  3: "Página 3 — Procedimentos da CHOQUE",
+  4: "Página 4 — Atitudes de um Superior",
+  5: "Página 5 — Situações e possíveis problemas",
+};
+
+const PERGUNTAS = [
+  { id: 1, pagina: 1, tipo: "texto", label: "Qual seu nome?" },
+  { id: 2, pagina: 1, tipo: "numero", label: "Quantos anos você tem?" },
+  { id: 3, pagina: 1, tipo: "texto", label: "Qual é o seu ID?" },
+  { id: 4, pagina: 1, tipo: "longo", label: "Por que você quer entrar na CHOQUE?" },
+  { id: 5, pagina: 1, tipo: "opcoes", label: "Por onde você conheceu a CHOQUE?",
+    opcoes: ["Ações dentro do jogo", "Divulgações dentro do jogo", "Discord do BVB"] },
+  { id: 6, pagina: 2, tipo: "longo", label: "O que é Roleplay (RP)?" },
+  { id: 7, pagina: 2, tipo: "longo", label: "O que é Anti-RP?" },
+  { id: 8, pagina: 2, tipo: "longo", label: "O que é Surf?" },
+  { id: 9, pagina: 2, tipo: "longo", label: "O que é Combat Logging (CL)?" },
+  { id: 10, pagina: 2, tipo: "longo", label: "O que é Meta Gaming?" },
+  { id: 11, pagina: 2, tipo: "longo", label: "O que é Power-Gaming (PWG)?" },
+  { id: 12, pagina: 2, tipo: "longo", label: "O que é Vehicle Deathmatch (VDM)?" },
+  { id: 13, pagina: 2, tipo: "longo", label: "O que é Random Deathmatch (RDM)?" },
+  { id: 14, pagina: 2, tipo: "longo", label: "O que é RP delicado / Dark RP?" },
+  { id: 15, pagina: 3, tipo: "opcoes", label: "O que é F/MED ON?",
+    opcoes: ["Finalizar sem médicos ON", "Finalizar com 2 (ou mais) médicos ON"] },
+  { id: 16, pagina: 3, tipo: "longo", label: "É permitido abordar um trabalhador em qual circunstância?" },
+  { id: 17, pagina: 3, tipo: "opcoes", label: "Como deve colocar o nick para patrulhar?",
+    opcoes: ["Chq|Cargo|Nome", "Chq|Nome"] },
+  { id: 18, pagina: 3, tipo: "longo", label: "Em qual ocasião é permitido disparar contra um meliante em fuga?" },
+  { id: 19, pagina: 3, tipo: "longo", label: "É permitido patrulhar sozinho?" },
+  { id: 20, pagina: 3, tipo: "longo", label: "O que é preciso para iniciar uma patrulha?" },
+
+  { id: 21, pagina: 4, tipo: "longo", label: "Um oficial da sua equipe está quebrando as regras durante uma patrulha. Qual é a sua atitude?" },
+  { id: 22, pagina: 4, tipo: "longo", label: "Dois oficiais começam a discutir no rádio/Discord na frente de todos. Como você resolve a situação?" },
+  { id: 23, pagina: 4, tipo: "longo", label: "Você presencia outro superior cometendo Anti-RP em uma abordagem. O que você faz?" },
+  { id: 24, pagina: 4, tipo: "longo", label: "Um oficial novo está com dúvidas e errando os procedimentos. Como você o ajuda?" },
+  { id: 25, pagina: 4, tipo: "longo", label: "Um jogador reclama que foi punido injustamente por um oficial da CHOQUE. Como você age?" },
+  { id: 26, pagina: 5, tipo: "longo", label: "Um amigo seu dentro da corporação cometeu uma infração grave. Como você procede?" },
+  { id: 27, pagina: 5, tipo: "longo", label: "Que postura um superior deve ter dentro e fora do serviço?" },
+  { id: 28, pagina: 5, tipo: "longo", label: "Durante uma ação grande há falta de comunicação e desorganização. Como você assume a liderança?" },
+  { id: 29, pagina: 5, tipo: "longo", label: "Por que você merece ser Supervisor Teste / Superior da CHOQUE?" },
+  { id: 30, pagina: 5, tipo: "longo", label: "Que melhorias você traria para a CHOQUE se fosse promovido?" },
+];

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CHOQUE - Avaliação de Promoção</title>
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>⚡ CHOQUE</h1>
+    <p>Avaliação para Supervisor Teste / Superior — BVB Brasil Vida Boa</p>
+  </header>
+
+  <div class="progresso" id="progresso"></div>
+
+  <div id="formulario" class="card">
+    <small id="contador" style="color:var(--mut)"></small>
+    <h2 id="tituloPagina" style="margin-top:4px"></h2>
+    <div id="campos"></div>
+    <div id="mensagem"></div>
+    <div class="botoes">
+      <button id="btnVoltar" class="sec hidden">← Voltar</button>
+      <button id="btnProximo">Próxima página →</button>
+    </div>
+  </div>
+
+  <div id="sucesso" class="card hidden">
+    <h2>✅ Avaliação enviada!</h2>
+    <p>Suas respostas foram recebidas. Aguarde o resultado da avaliação pela administração da CHOQUE.</p>
+  </div>
+
+  <p style="text-align:center"><a href="admin.html">Área do administrador</a></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js?v=4"></script>
+<script src="perguntas.js?v=4"></script>
+<script src="script.js?v=4"></script>
+</body>
+</html>

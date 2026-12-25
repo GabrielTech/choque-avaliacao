@@ -1,0 +1,16 @@
+COMO COLOCAR O SITE NO AR
+=========================
+1) SUPABASE (banco + login do admin)
+   - Crie um projeto grátis em supabase.com
+   - SQL Editor > cole o conteúdo de supabase-setup.sql > Run
+   - Authentication > Users > Add user > Create new user
+       E-mail: gabrielfernando.st01@gmail.com
+       Senha:  ESCOLHA A SUA (não compartilhe) | marque "Auto Confirm User"
+   - Authentication > Sign In / Providers > desative "Allow new users to sign up"
+   - Project Settings > API: copie "Project URL" e "anon public key" e cole em config.js
+
+2) GITHUB: crie um repositório e envie todos os arquivos desta pasta.
+3) VERCEL: Add New > Project > importe o repositório > Deploy.
+
+Formulário: seusite.vercel.app   |   Administrador: seusite.vercel.app/admin.html
+Para trocar a senha depois: Authentication > Users > o usuário > Send password recovery / Update.

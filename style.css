@@ -1,0 +1,40 @@
+:root{--bg:#0d1117;--card:#161b22;--borda:#30363d;--txt:#e6edf3;--mut:#8b949e;--azul:#1f6feb;--verde:#238636;--verm:#da3633;--amar:#d29922}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+.container{max-width:760px;margin:0 auto;padding:20px}
+header{text-align:center;padding:24px 0 8px}
+header h1{margin:0;font-size:28px;letter-spacing:2px}
+header p{color:var(--mut);margin:4px 0 0}
+.card{background:var(--card);border:1px solid var(--borda);border-radius:10px;padding:20px;margin:16px 0}
+.pergunta{margin-bottom:20px}
+.pergunta label.titulo{display:block;font-weight:600;margin-bottom:6px}
+input[type=text],input[type=number],input[type=email],input[type=password],textarea,select{width:100%;padding:10px;background:#0d1117;color:var(--txt);border:1px solid var(--borda);border-radius:6px;font:inherit}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--azul)}
+.opcao{display:block;padding:8px 10px;border:1px solid var(--borda);border-radius:6px;margin-bottom:6px;cursor:pointer}
+.opcao input{margin-right:8px}
+.erro-campo{border-color:var(--verm)!important}
+button{background:var(--azul);color:#fff;border:0;padding:10px 18px;border-radius:6px;font:inherit;font-weight:600;cursor:pointer}
+button:hover{opacity:.9}button:disabled{opacity:.5;cursor:not-allowed}
+button.sec{background:#30363d}button.ok{background:var(--verde)}button.no{background:var(--verm)}
+.botoes{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+.progresso{display:flex;gap:8px;margin:10px 0}
+.progresso div{flex:1;height:6px;border-radius:3px;background:var(--borda)}
+.progresso div.ativo{background:var(--azul)}
+.msg{padding:10px;border-radius:6px;margin:10px 0}
+.msg.erro{background:#da363322;border:1px solid var(--verm)}
+.msg.sucesso{background:#23863622;border:1px solid var(--verde)}
+.hidden{display:none}
+.badge{padding:2px 10px;border-radius:12px;font-size:13px;font-weight:600}
+.badge.pendente{background:#d2992233;color:var(--amar)}
+.badge.aprovado{background:#23863633;color:#3fb950}
+.badge.reprovado{background:#da363333;color:#f85149}
+.item-lista{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid var(--borda);border-radius:8px;margin-bottom:8px;cursor:pointer;background:#0d1117}
+.item-lista:hover{border-color:var(--azul)}
+.resposta{border-left:3px solid var(--borda);padding-left:12px;margin-bottom:14px}
+.resposta .q{color:var(--mut);font-size:14px}
+.resposta .r{white-space:pre-wrap}
+.topo-admin{display:flex;justify-content:space-between;align-items:center}
+.filtros{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+.filtros button{background:#30363d}.filtros button.ativo{background:var(--azul)}
+a{color:#58a6ff}
