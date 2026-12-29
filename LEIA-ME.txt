@@ -14,3 +14,13 @@ COMO COLOCAR O SITE NO AR
 
 Formulário: seusite.vercel.app   |   Administrador: seusite.vercel.app/admin.html
 Para trocar a senha depois: Authentication > Users > o usuário > Send password recovery / Update.
+
+
+IMAGENS DA TELA INICIAL
+=======================
+Coloque 3 fotos de policiais na pasta "imagens" com estes nomes:
+  imagens/policial1.jpg
+  imagens/policial2.jpg   (a do meio, em destaque)
+  imagens/policial3.jpg
+Use fotos suas ou livres de direitos autorais. Se uma foto não existir, o site mostra uma ilustração no lugar.
+Fotos verticais (retrato) ficam melhores. Envie a pasta "imagens" junto no GitHub.

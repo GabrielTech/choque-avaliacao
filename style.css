@@ -38,3 +38,16 @@ button.sec{background:#30363d}button.ok{background:var(--verde)}button.no{backgr
 .filtros{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
 .filtros button{background:#30363d}.filtros button.ativo{background:var(--azul)}
 a{color:#58a6ff}
+
+/* ===== TELA INICIAL ===== */
+.hero{text-align:center;padding:28px 20px;background:linear-gradient(180deg,#161b22,#0d1b33)}
+.hero-imgs{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin-bottom:18px}
+.pol{width:30%;max-width:190px;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:2px solid var(--borda);background:#0d1117}
+.pol-centro{width:36%;max-width:230px;border-color:var(--azul);box-shadow:0 0 22px #1f6feb55}
+.lema{font-size:19px;font-weight:700;color:#58a6ff;margin:6px 0 2px;letter-spacing:1px}
+.hero-titulo{margin:6px 0}
+.hero-texto{color:var(--mut);max-width:520px;margin:8px auto}
+.hero-info{list-style:none;padding:0;margin:14px 0;color:var(--txt)}
+.hero-info li{margin:4px 0}
+.btn-grande{font-size:18px;padding:14px 32px;margin-top:6px;box-shadow:0 0 18px #1f6feb66}
+@media(max-width:520px){.lema{font-size:16px}.pol{width:31%}}

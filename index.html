@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CHOQUE - Avaliação de Promoção</title>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <div class="container">
@@ -13,9 +13,27 @@
     <p>Avaliação para Supervisor Teste / Superior — BVB Brasil Vida Boa</p>
   </header>
 
-  <div class="progresso" id="progresso"></div>
+  <!-- TELA INICIAL -->
+  <div id="inicio" class="card hero">
+    <div class="hero-imgs">
+      <img class="pol" src="imagens/policial1.jpg" alt="Policial militar">
+      <img class="pol pol-centro" src="imagens/policial2.jpg" alt="Policial militar">
+      <img class="pol" src="imagens/policial3.jpg" alt="Policial militar">
+    </div>
+    <p class="lema">ᴄᴏʀᴘᴏʀᴀᴄᴀᴏ ᴛᴏᴘ¹ ɴᴏ ʙʀᴀsɪʟ ᴠɪᴅᴀ ʙᴏᴀ!</p>
+    <h2 class="hero-titulo">Avaliação de Promoção</h2>
+    <p class="hero-texto">Exclusivo para <strong>Oficiais</strong> da CHOQUE que desejam se tornar <strong>Supervisor Teste</strong> ou <strong>Superior</strong>. Responda com atenção e sinceridade.</p>
+    <ul class="hero-info">
+      <li>📝 30 perguntas em 5 páginas</li>
+      <li>⚖️ Regras de Roleplay e procedimentos</li>
+      <li>🎖️ Atitudes e postura de um superior</li>
+    </ul>
+    <button id="btnIniciar" class="btn-grande">Iniciar avaliação →</button>
+  </div>
 
-  <div id="formulario" class="card">
+  <div class="progresso hidden" id="progresso"></div>
+
+  <div id="formulario" class="card hidden">
     <small id="contador" style="color:var(--mut)"></small>
     <h2 id="tituloPagina" style="margin-top:4px"></h2>
     <div id="campos"></div>
@@ -35,8 +53,8 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js?v=4"></script>
-<script src="perguntas.js?v=4"></script>
-<script src="script.js?v=4"></script>
+<script src="config.js?v=5"></script>
+<script src="perguntas.js?v=5"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
