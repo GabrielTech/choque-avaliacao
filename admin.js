@@ -60,7 +60,7 @@ function renderLista() {
   const itens = todas.filter(a => filtro === "todos" || a.status === filtro);
   $("lista").innerHTML = itens.length ? itens.map(a => `
     <div class="item-lista" data-id="${a.id}">
-      <div><strong>${esc(a.nome)}</strong><br><small style="color:var(--mut)">ID ${esc(a.id_jogo)} • ${esc(a.idade)} anos • ${new Date(a.created_at).toLocaleString("pt-BR")}</small></div>
+      <div><strong>${esc(a.nome)}</strong><br><small style="color:var(--mut)">ID ${esc(a.id_jogo)} • ${esc(a.idade)} anos • ${a.discord_nome ? "Discord: " + esc(a.discord_nome) + " • " : ""}${new Date(a.created_at).toLocaleString("pt-BR")}</small></div>
       <div>${a.nota !== null ? `<strong>${a.nota}</strong> ` : ""}${badge(a.status)}</div>
     </div>`).join("") : "<p>Nenhuma avaliação encontrada.</p>";
   document.querySelectorAll(".item-lista").forEach(el => el.onclick = () => abrir(el.dataset.id));
@@ -77,7 +77,7 @@ function abrir(id) {
   atual = todas.find(a => String(a.id) === String(id));
   $("detNome").textContent = atual.nome;
   $("detBadge").innerHTML = badge(atual.status);
-  $("detInfo").textContent = `ID ${atual.id_jogo} • ${atual.idade} anos • enviado em ${new Date(atual.created_at).toLocaleString("pt-BR")}`;
+  $("detInfo").textContent = `ID ${atual.id_jogo} • ${atual.idade} anos • ${atual.discord_nome ? "Discord: " + atual.discord_nome + " (" + atual.discord_id + ") • " : ""}enviado em ${new Date(atual.created_at).toLocaleString("pt-BR")}`;
   $("detRespostas").innerHTML = PERGUNTAS.map(p => `
     <div class="resposta"><div class="q">${p.id}. ${esc(p.label)}</div><div class="r">${esc(atual.respostas[p.id]) || "<em>sem resposta</em>"}</div></div>`).join("");
   $("nota").value = atual.nota ?? "";

@@ -24,3 +24,27 @@ Coloque 3 fotos de policiais na pasta "imagens" com estes nomes:
   imagens/policial3.jpg
 Use fotos suas ou livres de direitos autorais. Se uma foto não existir, o site mostra uma ilustração no lugar.
 Fotos verticais (retrato) ficam melhores. Envie a pasta "imagens" junto no GitHub.
+
+
+ADICIONAR OUTRO CORRETOR / ADMINISTRADOR
+========================================
+1) Authentication > Users > Add user (marque "Auto Confirm User")
+2) SQL Editor, rode:
+   insert into public.administradores (email) values ('email-do-novo-usuario@exemplo.com') on conflict do nothing;
+Não precisa mudar nenhum arquivo do site. Todos os corretores veem as mesmas avaliações.
+
+
+ACESSO SOMENTE PARA "OFICIAL" (LOGIN COM DISCORD)
+=================================================
+1) DISCORD: discord.com/developers/applications > New Application
+   - OAuth2: copie o Client ID e clique em Reset Secret para pegar o Client Secret
+   - OAuth2 > Redirects > Add Redirect: https://choque-avaliacao.vercel.app/api/callback
+   - Discord (app) > Configurações > Avançado > ative "Modo desenvolvedor"
+   - Clique com o botão direito no ícone do servidor da CHOQUE > Copiar ID do servidor
+   - Configurações do servidor > Cargos > botão direito em "Oficial" > Copiar ID do cargo
+2) SUPABASE: rode de novo o supabase-setup.sql. Em Project Settings > API copie a chave "service_role" (SECRETA).
+3) VERCEL: Project > Settings > Environment Variables (marque Production, Preview e Development):
+   DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET, DISCORD_GUILD_ID, DISCORD_ROLE_ID (vários cargos: separe por vírgula),
+   SESSION_SECRET (texto aleatório longo, 40+ caracteres), SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
+4) GITHUB: envie a pasta "api" inteira + index.html, script.js, style.css, admin.js, admin.html. Depois faça Redeploy na Vercel.
+NUNCA coloque a service_role nem o Client Secret no GitHub ou no config.js: só na Vercel.

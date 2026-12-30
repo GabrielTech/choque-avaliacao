@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CHOQUE - Avaliação de Promoção</title>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <div class="container">
@@ -28,7 +28,25 @@
       <li>⚖️ Regras de Roleplay e procedimentos</li>
       <li>🎖️ Atitudes e postura de um superior</li>
     </ul>
-    <button id="btnIniciar" class="btn-grande">Iniciar avaliação →</button>
+    <div id="avisoErro"></div>
+    <p id="carregando" class="hero-texto">Verificando acesso...</p>
+
+    <div id="areaLogin" class="hidden">
+      <p class="hero-texto">🔒 Acesso restrito a quem tem o cargo <strong>Oficial</strong> no Discord da CHOQUE.</p>
+      <a href="/api/login" class="btn-discord">Entrar com Discord</a>
+    </div>
+
+    <div id="areaLogado" class="hidden">
+      <div class="usuario"><img id="userAvatar" alt="" class="hidden"><span>Olá, <strong id="userNome"></strong></span></div>
+      <button id="btnIniciar" class="btn-grande">Iniciar avaliação →</button>
+      <p><a href="/api/sair" class="link-sair">Sair / trocar de conta</a></p>
+    </div>
+
+    <div id="areaJaEnviou" class="hidden">
+      <div class="usuario"><img id="userAvatar2" alt="" class="hidden"><span>Olá, <strong id="userNome2"></strong></span></div>
+      <div class="msg sucesso">✅ Você já enviou sua avaliação. Aguarde o resultado da administração.</div>
+      <p><a href="/api/sair" class="link-sair">Sair</a></p>
+    </div>
   </div>
 
   <div class="progresso hidden" id="progresso"></div>
@@ -52,9 +70,7 @@
   <p style="text-align:center"><a href="admin.html">Área do administrador</a></p>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js?v=5"></script>
-<script src="perguntas.js?v=5"></script>
-<script src="script.js?v=5"></script>
+<script src="perguntas.js?v=6"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>

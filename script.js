@@ -1,22 +1,3 @@
-function limparUrl(u) {
-  u = String(u || "").trim().replace(/^["']|["']$/g, "");
-  if (u && !/^https?:\/\//i.test(u)) u = "https://" + u;
-  return u.replace(/\/rest\/v1\/?$/, "").replace(/\/+$/, "");
-}
-function configOk() {
-  if (typeof SUPABASE_URL === "undefined" || typeof SUPABASE_ANON_KEY === "undefined") return "config.js não foi carregado.";
-  if (SUPABASE_URL.includes("COLE_AQUI") || SUPABASE_ANON_KEY.includes("COLE_AQUI")) return "O config.js ainda não foi preenchido.";
-  try { new URL(limparUrl(SUPABASE_URL)); } catch (e) { return "A SUPABASE_URL no config.js é inválida (deve ser https://xxxx.supabase.co)."; }
-  return null;
-}
-let db = null;
-function getDb() {
-  if (db) return db;
-  const problema = configOk();
-  if (problema) throw new Error(problema);
-  db = window.supabase.createClient(limparUrl(SUPABASE_URL), SUPABASE_ANON_KEY.trim());
-  return db;
-}
 const TOTAL = Object.keys(TITULOS_PAGINAS).length;
 let pagina = 1;
 const respostas = {};
@@ -83,19 +64,18 @@ $("btnProximo").onclick = async () => {
 
   const btn = $("btnProximo");
   btn.disabled = true; btn.textContent = "Enviando...";
-  let error = null;
+  let erroMsg = null;
   try {
-    const r = await getDb().from("avaliacoes").insert({
-      nome: respostas[1],
-      idade: parseInt(respostas[2], 10) || null,
-      id_jogo: respostas[3],
-      respostas: respostas
+    const resp = await fetch("/api/enviar", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ respostas })
     });
-    error = r.error;
-  } catch (e) { error = e; }
-  if (error) {
-    console.error(error);
-    $("mensagem").innerHTML = '<div class="msg erro">Erro ao enviar: ' + esc(error.message || "tente novamente") + '</div>';
+    const dados = await resp.json().catch(() => ({}));
+    if (!resp.ok) erroMsg = dados.erro || "Erro ao enviar. Tente novamente.";
+  } catch (e) { erroMsg = "Sem conexão com o servidor. Tente novamente."; }
+  if (erroMsg) {
+    $("mensagem").innerHTML = '<div class="msg erro">' + esc(erroMsg) + '</div>';
     btn.disabled = false; btn.textContent = "Enviar avaliação";
     return;
   }
@@ -125,9 +105,44 @@ document.querySelectorAll("img.pol").forEach((img, i) => {
   if (img.complete && img.naturalWidth === 0) img.onerror();
 });
 
-document.getElementById("btnIniciar").onclick = () => {
-  document.getElementById("inicio").classList.add("hidden");
-  document.getElementById("progresso").classList.remove("hidden");
-  document.getElementById("formulario").classList.remove("hidden");
+const ERROS_LOGIN = {
+  "sem-cargo": 'Acesso negado: você precisa ter o cargo "Oficial" no Discord da CHOQUE.',
+  "sem-servidor": "Você não está no servidor do Discord da CHOQUE.",
+  "negado": "Login cancelado.",
+  "estado": "Sessão de login inválida. Tente entrar novamente.",
+  "config": "Erro de configuração do servidor. Avise a administração.",
+};
+
+function mostrarUsuario(d, idImg, idNome) {
+  $(idNome).textContent = d.nome;
+  if (d.avatar) { $(idImg).src = d.avatar; $(idImg).classList.remove("hidden"); }
+}
+
+async function verificarSessao() {
+  const erro = new URLSearchParams(location.search).get("erro");
+  if (erro) {
+    $("avisoErro").innerHTML = '<div class="msg erro">' + esc(ERROS_LOGIN[erro] || "Erro no login.") + "</div>";
+    history.replaceState(null, "", location.pathname);
+  }
+  try {
+    const resp = await fetch("/api/sessao", { cache: "no-store" });
+    const d = await resp.json();
+    $("carregando").classList.add("hidden");
+    if (!d.logado) { $("areaLogin").classList.remove("hidden"); return; }
+    if (d.jaEnviou) { mostrarUsuario(d, "userAvatar2", "userNome2"); $("areaJaEnviou").classList.remove("hidden"); return; }
+    mostrarUsuario(d, "userAvatar", "userNome");
+    $("areaLogado").classList.remove("hidden");
+  } catch (e) {
+    $("carregando").classList.add("hidden");
+    $("areaLogin").classList.remove("hidden");
+  }
+}
+
+$("btnIniciar").onclick = () => {
+  $("inicio").classList.add("hidden");
+  $("progresso").classList.remove("hidden");
+  $("formulario").classList.remove("hidden");
   window.scrollTo(0, 0);
 };
+
+verificarSessao();
